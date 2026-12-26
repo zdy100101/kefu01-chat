@@ -1802,6 +1802,7 @@ async function pushWeChat(env, conv, text) {
     conv.geo_referer ? `**来源**：${conv.geo_referer}` : '',
     contactText ? `**联系方式**：${contactText}` : '',
     `**消息**：${String(text || '').slice(0, 300)}`,
+    `**回复**：https://kefu.ai-art.ccwu.cc/agent`,
   ].filter(Boolean);
 
   const plain = plainOf(lines);
