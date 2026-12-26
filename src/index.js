@@ -1799,7 +1799,6 @@ async function pushWeChat(env, conv, text) {
   const lines = [
     `**访客IP**：${conv.geo_ip || '未知'}`,
     `**位置**：${conv.geo_location || '未知'}`,
-    conv.geo_referer ? `**来源**：${conv.geo_referer}` : '',
     contactText ? `**联系方式**：${contactText}` : '',
     `**消息**：${String(text || '').slice(0, 300)}`,
     `**回复**：https://kefu.ai-art.ccwu.cc/agent`,
