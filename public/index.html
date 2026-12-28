@@ -32,7 +32,7 @@
         <span data-i18n="contactHead">留下联系方式，方便我们主动联系您（都可以不填）</span>
         <button class="contact-close" id="contact-close" type="button" aria-label="收起" data-i18n-aria="close">✕</button>
       </div>
-      <!-- 字段由脚本按访客语言/后台设置渲染：中文访客=手机/微信/QQ/邮箱；英文访客=Email/WhatsApp/Telegram -->
+      <!-- 字段由脚本按访客语言/后台设置渲染：中文访客=TG号/微信/QQ/邮箱；英文访客=Email/WhatsApp/Telegram -->
       <div class="contact-grid" id="contact-grid"></div>
       <div class="contact-foot">
         <button class="btn-primary contact-save" id="contact-save" type="button" data-i18n="submit">提交</button>
@@ -115,7 +115,7 @@ const I18N = {
     toastContactSaved: '已收到您的联系方式，客服会尽快联系您',
     closedPlaceholder: '客服已关闭本次对话',
     phPhone: '手机号', phWechat: '微信号', phQQ: 'QQ号', phEmail: '邮箱',
-    phWhatsapp: 'WhatsApp', phTelegram: 'Telegram / @username',
+    phWhatsapp: 'WhatsApp', phTelegram: 'TG号（@用户名）',
   },
   en: {
     title: 'Online Support',
@@ -201,7 +201,7 @@ const store = {
 const host = document.getElementById('chat-host');
 let visitorToken = '';
 let contactEnabled = false;
-let contactKeys = LANG === 'en' ? ['email', 'whatsapp', 'telegram'] : ['phone', 'wechat', 'qq', 'email'];
+let contactKeys = LANG === 'en' ? ['email', 'whatsapp', 'telegram'] : ['telegram', 'wechat', 'qq', 'email'];
 
 const FIELD_DEFS = {
   phone: { ph: 'phPhone', max: 20, type: 'tel', auto: 'tel' },
@@ -382,7 +382,7 @@ async function onSession(data) {
   document.getElementById('contact-open').hidden = !contactEnabled;
 
   // 后台可设置「国内 / 外贸 / 自动」三种联系方式表单，这里按会话返回的模式渲染
-  renderContactFields(data.contactMode === 'intl' ? ['email', 'whatsapp', 'telegram'] : data.contactMode === 'cn' ? ['phone', 'wechat', 'qq', 'email'] : contactKeys);
+  renderContactFields(data.contactMode === 'intl' ? ['email', 'whatsapp', 'telegram'] : data.contactMode === 'cn' ? ['telegram', 'wechat', 'qq', 'email'] : contactKeys);
 
   host.innerHTML = '';
   currentAvatarUrl = data.agentAvatarUrl || '/api/avatar/agent';

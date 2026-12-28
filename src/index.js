@@ -119,7 +119,7 @@ const baseSettings = (env) => ({
   sound_repeat: '3',
   sound_key: '',
   // v4.0 国际版
-  contact_mode: 'auto', // auto=按访客语言自动选择 | cn=手机/微信/QQ/邮箱 | intl=Email/WhatsApp/Telegram
+  contact_mode: 'auto', // auto=按访客语言自动选择 | cn=TG号/微信/QQ/邮箱 | intl=Email/WhatsApp/Telegram
   welcome_text_en: '',
   closing_text_en: '',
   translate_enabled: '0', // 自动翻译（需要 wrangler.toml 的 [ai] 绑定）
@@ -567,7 +567,7 @@ const isIntlContact = (s, lang) => {
   const mode = s.contact_mode || 'auto';
   return mode === 'intl' || (mode === 'auto' && lang !== 'zh');
 };
-const contactFieldsFor = (s, lang) => (isIntlContact(s, lang) ? ['email', 'whatsapp', 'telegram'] : ['phone', 'wechat', 'qq', 'email']);
+const contactFieldsFor = (s, lang) => (isIntlContact(s, lang) ? ['email', 'whatsapp', 'telegram'] : ['telegram', 'wechat', 'qq', 'email']);
 
 // 默认店铺名/客服名在英文访客端下的替代表达（商家自定义过的名字保持原样）
 const localizeShop = (shop, lang) => (lang === 'en' && (!shop || shop === '在线客服') ? 'Online Support' : shop || '在线客服');
@@ -1784,12 +1784,12 @@ async function pushWeChat(env, conv, text) {
   const c = parseContact(conv.contact);
   const contactText = c
     ? [
+        c.telegram && 'TG号 ' + c.telegram,
         c.phone && '手机 ' + c.phone,
         c.wechat && '微信 ' + c.wechat,
         c.qq && 'QQ ' + c.qq,
         c.email && '邮箱 ' + c.email,
         c.whatsapp && 'WhatsApp ' + c.whatsapp,
-        c.telegram && 'Telegram ' + c.telegram,
       ]
         .filter(Boolean)
         .join(' / ')
@@ -1969,12 +1969,12 @@ async function handleExport(request, env, url) {
     const contact = parseContact(c.contact);
     const contactText = contact
       ? [
+          contact.telegram && 'TG号:' + contact.telegram,
           contact.phone && '手机:' + contact.phone,
           contact.wechat && '微信:' + contact.wechat,
           contact.qq && 'QQ:' + contact.qq,
           contact.email && '邮箱:' + contact.email,
           contact.whatsapp && 'WhatsApp:' + contact.whatsapp,
-          contact.telegram && 'Telegram:' + contact.telegram,
         ]
           .filter(Boolean)
           .join(' / ')

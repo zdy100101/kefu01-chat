@@ -265,7 +265,7 @@
           <label class="field-label" for="set-contact-mode" style="margin-top:10px">联系方式表单</label>
           <select class="field-input" id="set-contact-mode">
             <option value="auto">自动：中文访客=国内表单，英文访客=外贸表单</option>
-            <option value="cn">国内：手机号 / 微信号 / QQ / 邮箱</option>
+            <option value="cn">国内：TG号 / 微信号 / QQ / 邮箱</option>
             <option value="intl">外贸：Email / WhatsApp / Telegram</option>
           </select>
 
@@ -741,7 +741,7 @@ function renderList(force = false) {
     preview.textContent = c.preview || '暂无消息';
     body.append(name, preview);
 
-    if (c.blocked) {
+  if (c.blocked) {
       const tag = document.createElement('span');
       tag.className = 'remark-tag is-blocked';
       tag.textContent = '已拉黑';
@@ -831,12 +831,12 @@ function renderGeo(c) {
   add('来源', c.referer, 'geo-wide');
   add('设备', c.device);
   const ct = c.contact || {};
+  add('TG号', ct.telegram);
   add('手机', ct.phone);
   add('微信', ct.wechat);
   add('QQ', ct.qq);
   add('邮箱', ct.email, 'geo-wide');
   add('WhatsApp', ct.whatsapp);
-  add('Telegram', ct.telegram);
   if (c.blocked) add('状态', '已拉黑（对方发不了消息）', 'geo-wide geo-warn');
   if (c.endedAt) add('状态', '对话已结束（对方再发消息会自动重新开始）', 'geo-wide geo-warn');
   box.innerHTML = '';
